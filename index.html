@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09091a">
+  <meta name="description" content="Race a hovercraft through a neon city in this 3D browser arcade game.">
+  <title>Neon Drift · Arcade Racer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="arcade">
+    <header><a class="brand" href="./"><span>◈</span> NEON DRIFT</a><span class="edition">3D ARCADE RACER</span></header>
+    <section class="stage" aria-label="Neon Drift game">
+      <canvas id="track" aria-hidden="true"></canvas>
+      <div class="hud">
+        <div><span>DISTANCE</span><strong id="distance">0000 <small>m</small></strong></div>
+        <div><span>PERSONAL BEST</span><strong id="best">0000 <small>m</small></strong></div>
+        <div><span>LEVEL</span><strong id="level">1 / 100</strong></div>
+        <div><span>COINS</span><strong id="coins">0</strong></div>
+        <div class="hud-controls">
+          <button id="sound" type="button" aria-pressed="false">Sound off</button>
+          <button id="pause" type="button" disabled>Pause</button>
+        </div>
+        <progress id="level-progress" aria-label="Level progress" value="0" max="1"></progress>
+      </div>
+      <div id="menu" class="menu">
+        <form class="menu-inner" id="race-form">
+          <p id="kicker" class="kicker">MIDNIGHT CIRCUIT</p>
+          <h1 id="title">NEON <em>DRIFT</em></h1>
+          <p id="message">Thread your hovercraft through the city. Dodge barriers and see how far you can go.</p>
+          <fieldset id="player-fields">
+            <label>Player name <input name="playerName" maxlength="30" autocomplete="nickname" placeholder="Your name" required></label>
+            <label>State <input name="playerState" maxlength="40" autocomplete="address-level1" placeholder="Your state or region" required></label>
+          </fieldset>
+          <button id="action" class="action" type="submit">Start race</button>
+          <p id="contact" hidden>Need a game, website, poster, web app, logo, or something similar? Email <a href="mailto:mitianbhaveshmatadecds@gmail.com">mitianbhaveshmatadecds@gmail.com</a>.</p>
+        </form>
+      </div>
+      <div class="touch" aria-label="Touch steering">
+        <button id="left" type="button" aria-label="Steer left">‹</button>
+        <button id="right" type="button" aria-label="Steer right">›</button>
+      </div>
+    </section>
+    <footer>
+      <span><kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd> Steer</span>
+      <span><kbd>Esc</kbd> Pause</span>
+      <span class="hint">Collect gold coins and avoid pink barriers</span>
+      <p class="credit">Created by <strong>Bhavesh Matade</strong></p>
+    </footer>
+    <p id="announcement" class="sr-only" role="status"></p>
+  </main>
+</body>
+</html>
